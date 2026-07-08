@@ -22,7 +22,7 @@ fn main() {
     buf[..first_file.len()].copy_from_slice(first_file.as_bytes());
     buf[first_file.len()] = b'\0';
     let from_file = {
-        match syscall::File::open(buf.as_slice(), syscall::O_RDONLY) {
+        match syscall::File::open(buf.as_slice(), syscall::O_RDONLY, 0) {
             Ok(file) => file,
             Err(e) => {
                 write_err("failed to open file: ", e);

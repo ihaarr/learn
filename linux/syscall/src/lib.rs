@@ -5,13 +5,17 @@ pub struct File {
 }
 
 impl File {
-    pub fn open(name: &[u8], flags: u64) -> Result<Self, i64> {
-        let fd = open(name, flags, 0)?;
+    pub fn open(name: &[u8], flags: u64, mode: u64) -> Result<Self, i64> {
+        let fd = open(name, flags, mode)?;
         Ok(Self { fd })
     }
 
     pub fn read(&self, buf: &mut [u8]) -> Result<u64, i64> {
         read(self.fd, buf)
+    }
+
+    pub fn write(&self, buf: &[u8]) -> Result<u64, i64> {
+        write(self.fd, buf)
     }
 }
 
@@ -73,6 +77,7 @@ const SYS_CLOSE: u64 = 3;
 pub const O_RDONLY: u64 = 0;
 pub const O_WRONLY: u64 = 1;
 pub const O_CREAT: u64 = 64;
+pub const O_TRUNC: u64 = 521;
 
 pub fn open(path: &[u8], flags: u64, mode: u64) -> Result<u64, i64> {
     unsafe { syscall4(SYS_OPEN, path.as_ptr() as u64, flags, mode) }
